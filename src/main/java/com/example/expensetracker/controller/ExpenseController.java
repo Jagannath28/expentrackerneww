@@ -23,8 +23,7 @@ public class ExpenseController {
     public Expense addExpense(@RequestBody Expense expense, Authentication authentication) {
         User user = userService.findByUsername(authentication.getName());
         expense.setUser(user);
-        return expenseService.addExpense(expense);
-    }
+        return expenseService.addExpense(expense);}
 
     @GetMapping
     public List<Expense> getUserExpenses(Authentication authentication) {
